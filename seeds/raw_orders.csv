@@ -1,0 +1,16 @@
+order_id,customer_id,order_date,status,amount_cents,payment_method
+1001,1,2024-02-01,completed,9900,credit_card
+1002,3,2024-02-03,completed,49900,invoice
+1003,2,2024-02-05,completed,2900,credit_card
+1004,6,2024-02-10,completed,49900,invoice
+1005,4,2024-02-15,completed,9900,credit_card
+1006,1,2024-03-01,completed,9900,credit_card
+1007,5,2024-03-12,completed,2900,credit_card
+1008,7,2024-04-05,completed,9900,credit_card
+1009,9,2024-04-15,completed,49900,invoice
+1010,3,2024-04-20,completed,49900,invoice
+1011,8,2024-04-25,refunded,2900,credit_card
+1012,10,2024-05-18,completed,9900,credit_card
+1013,6,2024-05-22,completed,49900,invoice
+1014,1,2024-06-01,completed,9900,credit_card
+1015,4,2024-06-10,failed,9900,credit_card

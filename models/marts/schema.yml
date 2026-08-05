@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Fact table containing one row per order, enriched with customer attributes
+      at time of query. Completed orders contribute to completed_revenue_usd.
+      Failed and refunded orders are included in full for audit purposes but
+      excluded from revenue aggregations via the completed_revenue_usd field.
+    columns:
+      - name: order_id
+        description: Primary key. Unique identifier for each order.
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Foreign key to dim_customers.customer_id.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: order_status
+        description: Order status at time of query. Completed, failed, or refunded.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['completed', 'failed', 'refunded']
+
+      - name: completed_revenue_usd
+        description: >
+          Revenue contribution for this order in USD. Zero for failed or refunded
+          orders. Use this field for all revenue aggregations to avoid double-counting.
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: >
+      Customer dimension table with one row per current customer, enriched with
+      aggregated order history including lifetime value, order counts by status,
+      and a value segment classification. For historical attribute tracking
+      (plan changes, status changes), query the customers_snapshot table.
+    columns:
+      - name: customer_id
+        description: Primary key. Unique identifier for each customer.
+        tests:
+          - not_null
+          - unique
+
+      - name: plan_type
+        description: Current subscription plan. One of starter, pro, or enterprise.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['starter', 'pro', 'enterprise']
+
+      - name: customer_status
+        description: Current account status. One of active or churned.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['active', 'churned']
+
+      - name: lifetime_value_usd
+        description: >
+          Total completed revenue attributed to this customer in USD.
+          Excludes failed and refunded orders. Zero for customers with
+          no completed orders.
+        tests:
+          - not_null
+
+      - name: value_segment
+        description: >
+          Customer value tier based on lifetime_value_usd.
+          high_value >= $1000, mid_value >= $100, low_value < $100.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['high_value', 'mid_value', 'low_value']

@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,email,plan_type,status,signup_date,updated_at
+1,Aria,Chen,aria.chen@example.com,pro,active,2024-01-15,2024-06-01
+2,Marcus,Patel,marcus.patel@example.com,starter,active,2024-02-20,2024-02-20
+3,Sofia,Nguyen,sofia.nguyen@example.com,enterprise,active,2023-11-05,2024-05-15
+4,James,Okafor,james.okafor@example.com,pro,churned,2024-01-28,2024-04-10
+5,Lena,Rossi,lena.rossi@example.com,starter,active,2024-03-12,2024-03-12
+6,Dev,Kim,dev.kim@example.com,enterprise,active,2023-09-22,2024-07-01
+7,Priya,Santos,priya.santos@example.com,pro,active,2024-04-05,2024-04-05
+8,Noah,Fischer,noah.fischer@example.com,starter,churned,2024-02-14,2024-05-20
+9,Yuki,Andersen,yuki.andersen@example.com,enterprise,active,2023-12-01,2024-06-30
+10,Zara,Murphy,zara.murphy@example.com,pro,active,2024-05-18,2024-05-18
